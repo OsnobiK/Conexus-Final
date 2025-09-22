@@ -21,7 +21,7 @@ class SalaController extends Controller
 
         $salas = Sala::with('agendamentos')
             // Filtra para mostrar apenas salas que ainda não começaram
-            ->where('data_hora', '>', now()->addMinutes(10))
+           // ->where('data_hora', '>', now()->addMinutes(10))
             ->when($search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('tema', 'like', "%{$search}%")
@@ -137,6 +137,8 @@ class SalaController extends Controller
         }
 
         DB::beginTransaction();
+
+          
         try {
             if ($sala->laudo_obrigatorio) {
                 $request->validate(
@@ -157,6 +159,7 @@ class SalaController extends Controller
             $usuario->salasAgendadas()->attach($sala->id);
             DB::commit();
 
+
             if ($sala->laudo_obrigatorio) {
                 return redirect()->route('salas.index')->with('success', 'Laudo enviado para análise. Seu agendamento aguarda aprovação.');
             }
@@ -165,7 +168,7 @@ class SalaController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
             // Para depuração: descomente a linha abaixo para ver o erro exato.
-            // dd($e->getMessage());
+            dd($e->getMessage());
             return redirect()->route('salas.index')->with('error', 'Houve um erro ao realizar o agendamento. Tente novamente.');
         }
     }

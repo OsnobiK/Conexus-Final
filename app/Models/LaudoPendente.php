@@ -35,7 +35,7 @@ class LaudoPendente extends Model
     protected $table = 'laudos_pendentes';
 
     protected $fillable = [
-        'user_id',
+        'usuario_id',
         'sala_id',
         'caminho_arquivo',
         'condicao',

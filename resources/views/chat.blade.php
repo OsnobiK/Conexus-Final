@@ -84,12 +84,15 @@
 
     /* CORREÇÃO: Aumenta a altura mínima da área de vídeo */
     .video-area {
-        min-height: 65vh;
+        
+        height: 700px;
        
         /* Força a área de vídeo a ser maior */
     }
 
-   
+   .participants-area{
+    height: 400px;
+   }
     
     
     .video-area,
@@ -101,6 +104,7 @@
         padding: 20px;
         display: flex;
         flex-direction: column;
+         
          min-height: 0;
     }
 
@@ -144,7 +148,7 @@
     }
 
     .avatar {
-        background: linear-gradient(45deg, var(--conexus-primary), var(--conexus-secondary));
+        background: #0f0f0f;
         color: white;
         display: flex;
         align-items: center;
@@ -157,7 +161,8 @@
     }
 
     .avatar img {
-        border-radius: 50%;
+       border-radius: 50%;
+        
     }
 
     .video-box.user {

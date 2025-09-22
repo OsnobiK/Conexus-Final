@@ -9,14 +9,14 @@ return new class extends Migration {
     {
         Schema::create('laudos_pendentes', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('usuario_id');
             $table->unsignedBigInteger('sala_id');
             $table->string('caminho_arquivo');
             $table->enum('condicao', ['pendente', 'aprovado', 'rejeitado'])->default('pendente');
             $table->timestamps();
 
             // Chaves estrangeiras (opcional, mas recomendável)
-            $table->foreign('user_id')->references('id')->on('usuarios')->onDelete('cascade');
+            $table->foreign('usuario_id')->references('id')->on('usuarios')->onDelete('cascade');
             $table->foreign('sala_id')->references('id')->on('salas')->onDelete('cascade');
         });
     }
